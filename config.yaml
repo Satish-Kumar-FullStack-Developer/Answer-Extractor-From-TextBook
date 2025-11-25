@@ -1,0 +1,44 @@
+# Configuration file for AI Question Extractor
+
+# Question Generation Settings
+QUESTIONS:
+  MCQ:
+    COUNT: 5
+    OPTIONS: 4
+    DIFFICULTY: "medium"
+  
+  TRUE_FALSE:
+    COUNT: 5
+  
+  FILL_BLANK:
+    COUNT: 5
+
+# Text Processing
+TEXT_PROCESSING:
+  MIN_SENTENCE_LENGTH: 3
+  REMOVE_STOPWORDS: true
+  STEM_WORDS: true
+
+# Keyword Extraction (TF-IDF)
+KEYWORD_EXTRACTION:
+  MAX_FEATURES: 100
+  MIN_DF: 1
+  MAX_DF: 0.8
+  NGRAM_RANGE: [1, 2]
+  TOP_KEYWORDS: 30
+
+# Topic Extraction (BM25 + TF-IDF)
+TOPIC_EXTRACTION:
+  TOP_SENTENCES: 15
+  ALGORITHM: "combined"  # combined, bm25, tfidf
+
+# PDF Processing
+PDF_PROCESSING:
+  MAX_PAGES: null  # null for unlimited
+  EXTRACT_METADATA: true
+
+# Output
+OUTPUT:
+  FORMAT: ["json", "text"]
+  SAVE_DIR: "output"
+  INCLUDE_SOURCE_SENTENCES: true
